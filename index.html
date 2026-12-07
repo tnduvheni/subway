@@ -1,0 +1,747 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#1C85EE">
+  <meta name="color-scheme" content="dark">
+  <meta name="description" content="Suvwey™ — an independent digital studio in Cape Town building digital products, brands and experiences.">
+  <title>Suvwey™ — Independent Digital Studio</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="preload" as="image" href="hero.jpeg" fetchpriority="high">
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@700;800;900&family=Instrument+Serif:ital@0;1&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='18' fill='%231C85EE'/%3E%3Ctext x='50%25' y='56%25' dominant-baseline='middle' text-anchor='middle' font-family='sans-serif' font-weight='800' font-size='34' fill='%23fff'%3ES%3C/text%3E%3C/svg%3E">
+  <link rel="stylesheet" href="styles.css">
+  <noscript><style>[data-reveal]{opacity:1 !important;transform:none !important}</style></noscript>
+</head>
+<body>
+
+  <!-- ═══════════════════════════════════════════════════════════
+       FLOATING NAV — dark rounded bar, char-roll links, white CTA
+  ═══════════════════════════════════════════════════════════ -->
+  <header class="nav" id="siteNav">
+    <a class="nav-brand" href="#hero" aria-label="Suvwey — home">
+      <span class="nav-mark" aria-hidden="true">S</span>
+      <span class="nav-word">suvwey<sup>™</sup></span>
+    </a>
+
+    <nav class="nav-links" aria-label="Primary navigation">
+      <a class="nav-link is-active" href="#hero" data-section="hero" aria-current="true"><span class="roll" data-roll>Home</span></a>
+      <a class="nav-link" href="#s2" data-section="s2"><span class="roll" data-roll>Mobility</span></a>
+      <a class="nav-link" href="#s3" data-section="s3"><span class="roll" data-roll>Showreel</span></a>
+      <a class="nav-link" href="#s4" data-section="s4"><span class="roll" data-roll>Drone</span></a>
+      <a class="nav-link" href="#s5" data-section="s5"><span class="roll" data-roll>Design</span></a>
+      <a class="nav-link" href="#s6" data-section="s6"><span class="roll" data-roll>Work</span></a>
+    </nav>
+
+    <a class="nav-cta" href="#contact">
+      <span class="roll" data-roll>Let's talk</span>
+      <svg class="nav-cta-arrow" width="14" height="14" viewBox="0 0 14 14" fill="none" aria-hidden="true">
+        <path d="M3.5 10.5 10.5 3.5M10.5 3.5H4.8M10.5 3.5v5.7" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>
+    </a>
+
+    <button class="nav-burger" id="navBurger" aria-label="Open menu" aria-expanded="false" aria-controls="mobileMenu">
+      <span></span><span></span>
+    </button>
+  </header>
+
+  <!-- mobile fullscreen menu -->
+  <div class="mobile-menu" id="mobileMenu" aria-hidden="true">
+    <div class="mobile-menu-inner">
+      <nav class="mobile-nav" aria-label="Mobile navigation">
+        <a href="#hero" data-close><span>Home</span><em>00</em></a>
+        <a href="#s2" data-close><span>Mobility</span><em>01</em></a>
+        <a href="#s3" data-close><span>Showreel</span><em>02</em></a>
+        <a href="#s4" data-close><span>Drone</span><em>03</em></a>
+        <a href="#s5" data-close><span>Design</span><em>04</em></a>
+        <a href="#s6" data-close><span>Work</span><em>05</em></a>
+        <a href="#contact" data-close><span>Contact</span><em>06</em></a>
+      </nav>
+      <div class="mobile-menu-foot">
+        <a href="mailto:hello@suvwey.com">hello@suvwey.com</a>
+        <span>Cape Town · Worldwide</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- ═══════════════════════════════════════════════════════════
+       HERO
+  ═══════════════════════════════════════════════════════════ -->
+  <section class="hero" id="hero" aria-label="Suvwey studio">
+    <div class="hero-bg" aria-hidden="true">
+      <div class="hero-media">
+        <img src="hero.jpeg" alt="" width="1344" height="756" fetchpriority="high" decoding="async">
+      </div>
+      <div class="hero-scrim"></div>
+    </div>
+
+    <div class="hero-content container">
+      <div class="hero-foot">
+        <p class="hero-tag"><span class="hero-dot" aria-hidden="true"></span>Independent digital studio</p>
+        <a class="hero-scroll" href="#mission"><span>Scroll to explore</span><i aria-hidden="true"></i></a>
+        <p class="hero-loc">Cape Town · Worldwide</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════════════════════════════════════════════════════
+       MISSION
+  ═══════════════════════════════════════════════════════════ -->
+  <section class="mission" id="mission">
+    <div class="container">
+      <div class="section-top">
+        <span class="eyebrow" data-reveal>01 — The studio</span>
+        <span class="section-top-note" data-reveal>Digital products · Brands · Experiences</span>
+      </div>
+
+      <h1 class="display mission-title" data-reveal>We build<br>things that<br><em>move.</em></h1>
+
+      <div class="mission-bottom">
+        <p class="lead" data-reveal>Digital products, brands and experiences for businesses that refuse to stand still.</p>
+        <div class="mission-actions" data-reveal>
+          <a class="btn btn--dark" href="#s6">Our work <span>↓</span></a>
+          <a class="btn btn--ghost" href="#contact">Start a project <span>↗</span></a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════════════════════════════════════════════════════
+       FEATURE 01 — MOBILITY
+  ═══════════════════════════════════════════════════════════ -->
+  <section class="feature feature--mobility" id="s2">
+    <span class="feature-watermark" aria-hidden="true">MOTION</span>
+    <div class="container feature-grid">
+      <div class="feature-copy">
+        <div class="feature-meta" data-reveal>
+          <span class="eyebrow">01 — Capability</span>
+          <span class="rule" aria-hidden="true"></span>
+        </div>
+        <h2 class="display feature-title" data-reveal>Mobility</h2>
+        <p class="feature-body" data-reveal>Suvwey specialises in building digital products at the intersection of motion and technology. We craft platforms, brands and experiences that move businesses forward — fast, beautifully, and with purpose.</p>
+        <a class="link-arrow" href="#contact" data-reveal>
+          Explore capability
+          <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </a>
+      </div>
+
+      <div class="feature-visual" data-reveal>
+        <div class="stage">
+          <svg class="object" viewBox="0 0 520 540" fill="none" role="img" aria-label="Three-dimensional cinema camera">
+            <defs>
+              <linearGradient id="camBody" x1="120" y1="170" x2="420" y2="410" gradientUnits="userSpaceOnUse">
+                <stop stop-color="#FFFFFF"/><stop offset=".52" stop-color="#DCEBFF"/><stop offset="1" stop-color="#94BFF6"/>
+              </linearGradient>
+              <linearGradient id="camTop" x1="170" y1="130" x2="360" y2="260" gradientUnits="userSpaceOnUse">
+                <stop stop-color="#F8FBFF"/><stop offset="1" stop-color="#B4D4FF"/>
+              </linearGradient>
+              <linearGradient id="camMetal" x1="200" y1="220" x2="360" y2="390" gradientUnits="userSpaceOnUse">
+                <stop stop-color="#F4F9FF"/><stop offset=".6" stop-color="#A8C9EF"/><stop offset="1" stop-color="#6E9FD6"/>
+              </linearGradient>
+              <radialGradient id="camGlass" cx=".36" cy=".3" r=".82">
+                <stop stop-color="#8CCBFF"/><stop offset=".42" stop-color="#2A8DF0"/><stop offset=".78" stop-color="#0A3E7A"/><stop offset="1" stop-color="#063D7E"/>
+              </radialGradient>
+              <radialGradient id="camGlow" cx=".5" cy=".5" r=".5">
+                <stop stop-color="#63B0FF" stop-opacity=".55"/><stop offset="1" stop-color="#63B0FF" stop-opacity="0"/>
+              </radialGradient>
+              <linearGradient id="camShade" x1="260" y1="180" x2="260" y2="380" gradientUnits="userSpaceOnUse">
+                <stop stop-color="#FFFFFF" stop-opacity=".65"/><stop offset=".35" stop-color="#FFFFFF" stop-opacity="0"/>
+              </linearGradient>
+            </defs>
+
+            <ellipse cx="260" cy="450" rx="200" ry="52" fill="url(#camGlow)"/>
+            <ellipse cx="260" cy="438" rx="120" ry="24" fill="#063D7E" opacity=".22"/>
+
+            <!-- top handle -->
+            <rect x="176" y="126" width="168" height="40" rx="20" fill="url(#camTop)"/>
+            <rect x="196" y="156" width="26" height="38" rx="10" fill="#C4DBFB"/>
+            <rect x="298" y="156" width="26" height="38" rx="10" fill="#C4DBFB"/>
+            <rect x="186" y="136" width="118" height="7" rx="3.5" fill="#FFFFFF" opacity=".75"/>
+
+            <!-- body -->
+            <rect x="104" y="184" width="312" height="196" rx="46" fill="url(#camBody)"/>
+            <rect x="104" y="184" width="312" height="196" rx="46" fill="url(#camShade)"/>
+            <rect x="122" y="202" width="180" height="12" rx="6" fill="#FFFFFF" opacity=".5"/>
+
+            <!-- side dial -->
+            <circle cx="150" cy="226" r="24" fill="url(#camTop)"/>
+            <circle cx="150" cy="226" r="15" fill="#9CC2EE" opacity=".55"/>
+            <rect x="147" y="208" width="6" height="10" rx="3" fill="#5D8FC7"/>
+
+            <!-- record button -->
+            <circle cx="368" cy="214" r="13" fill="#6FB4FF"/>
+            <circle cx="364" cy="210" r="4" fill="#FFFFFF" opacity=".65"/>
+
+            <!-- lens stack -->
+            <circle cx="260" cy="286" r="98" fill="#BBD9FF"/>
+            <circle cx="260" cy="286" r="84" fill="url(#camMetal)"/>
+            <circle cx="260" cy="286" r="70" fill="#DCEBFF"/>
+            <circle cx="260" cy="286" r="54" fill="url(#camGlass)"/>
+            <path d="M216 252c9-16 27-27 48-29" stroke="#D8EDFF" stroke-width="9" stroke-linecap="round" opacity=".7"/>
+            <circle cx="281" cy="310" r="12" fill="#8CCBFF" opacity=".35"/>
+            <circle cx="260" cy="286" r="8" fill="#063D7E" opacity=".5"/>
+
+            <!-- vents -->
+            <rect x="330" y="250" width="52" height="7" rx="3.5" fill="#8FB8E8" opacity=".65"/>
+            <rect x="330" y="266" width="52" height="7" rx="3.5" fill="#8FB8E8" opacity=".5"/>
+            <rect x="330" y="282" width="34" height="7" rx="3.5" fill="#8FB8E8" opacity=".35"/>
+
+            <!-- hot shoe -->
+            <rect x="344" y="164" width="38" height="26" rx="7" fill="#A9C9EE"/>
+          </svg>
+
+          <div class="stage-chip stage-chip--a"><span class="chip-dot" aria-hidden="true"></span>REC <b>00:24</b></div>
+          <div class="stage-chip stage-chip--b">4K · 120 FPS</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════════════════════════════════════════════════════
+       SHOWREEL
+  ═══════════════════════════════════════════════════════════ -->
+  <section class="reel" id="s3">
+    <div class="container">
+      <div class="reel-head">
+        <div>
+          <span class="eyebrow" data-reveal>02 — Showreel</span>
+          <h2 class="display reel-title" data-reveal>In <em>motion</em></h2>
+        </div>
+        <p class="reel-note" data-reveal>A year in frames — products, films and flights.</p>
+      </div>
+
+      <div class="reel-frame" data-reveal>
+        <img src="hero.jpeg" alt="" width="1344" height="756" loading="lazy" decoding="async">
+        <div class="reel-overlay" aria-hidden="true"></div>
+
+        <div class="reel-top">
+          <span>suvwey™</span>
+          <span>2026 — Reel</span>
+        </div>
+
+        <button class="reel-play" aria-label="Play showreel" aria-pressed="false">
+          <span class="reel-play-ring" aria-hidden="true"></span>
+          <svg width="20" height="22" viewBox="0 0 20 22" fill="none" aria-hidden="true">
+            <path d="M2 2.6c0-1.2 1.3-1.9 2.3-1.3l13.2 7.4c1 .6 1 2 0 2.6L4.3 18.7C3.3 19.3 2 18.6 2 17.4V2.6Z" fill="currentColor"/>
+          </svg>
+        </button>
+
+        <div class="reel-bottom">
+          <span>00:40</span>
+          <div class="reel-track" aria-hidden="true"><i></i></div>
+          <span>Sound on</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════════════════════════════════════════════════════
+       FEATURE 02 — FPV & DRONE
+  ═══════════════════════════════════════════════════════════ -->
+  <section class="feature feature--drone feature--reverse" id="s4">
+    <span class="feature-watermark" aria-hidden="true">AERIAL</span>
+    <div class="container feature-grid">
+      <div class="feature-copy">
+        <div class="feature-meta" data-reveal>
+          <span class="eyebrow">03 — Capability</span>
+          <span class="rule" aria-hidden="true"></span>
+        </div>
+        <h2 class="display feature-title" data-reveal>FPV &amp;<br>Drone</h2>
+        <p class="feature-body" data-reveal>Certified remote pilots and FPV specialists — we give your projects aerial dimension. Cinematic sweeps, immersive first-person rushes, and precision autonomous shots from Cape Town to anywhere.</p>
+        <a class="link-arrow" href="#contact" data-reveal>
+          Explore capability
+          <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </a>
+      </div>
+
+      <div class="feature-visual" data-reveal>
+        <div class="stage stage--drone">
+          <svg class="object" viewBox="0 0 560 520" fill="none" role="img" aria-label="Three-dimensional FPV drone">
+            <defs>
+              <linearGradient id="droneBody" x1="210" y1="200" x2="350" y2="330" gradientUnits="userSpaceOnUse">
+                <stop stop-color="#F5FAFF"/><stop offset=".55" stop-color="#CFE4FF"/><stop offset="1" stop-color="#7FADDF"/>
+              </linearGradient>
+              <linearGradient id="droneArm" x1="140" y1="150" x2="420" y2="380" gradientUnits="userSpaceOnUse">
+                <stop stop-color="#DCEBFF"/><stop offset="1" stop-color="#8CB6E8"/>
+              </linearGradient>
+              <radialGradient id="droneLens" cx=".38" cy=".32" r=".8">
+                <stop stop-color="#8CCBFF"/><stop offset=".45" stop-color="#1C85EE"/><stop offset="1" stop-color="#063D7E"/>
+              </radialGradient>
+              <radialGradient id="droneGlow" cx=".5" cy=".5" r=".5">
+                <stop stop-color="#63B0FF" stop-opacity=".5"/><stop offset="1" stop-color="#63B0FF" stop-opacity="0"/>
+              </radialGradient>
+              <filter id="rotorBlur" x="-50%" y="-50%" width="200%" height="200%">
+                <feGaussianBlur stdDeviation="4"/>
+              </filter>
+            </defs>
+
+            <ellipse cx="280" cy="440" rx="220" ry="50" fill="url(#droneGlow)"/>
+            <ellipse cx="280" cy="424" rx="96" ry="18" fill="#063D7E" opacity=".2"/>
+
+            <!-- flight rings -->
+            <circle cx="280" cy="260" r="206" stroke="#BBD9FF" stroke-opacity=".18" stroke-width="1" stroke-dasharray="3 9"/>
+            <circle cx="280" cy="260" r="150" stroke="#BBD9FF" stroke-opacity=".14" stroke-width="1"/>
+
+            <!-- arms -->
+            <path d="M232 250 140 168M328 250l92-82M232 286 140 368M328 286l92 82" stroke="url(#droneArm)" stroke-width="18" stroke-linecap="round"/>
+            <path d="M232 250 140 168M328 250l92-82" stroke="#FFFFFF" stroke-opacity=".5" stroke-width="4" stroke-linecap="round"/>
+
+            <!-- rotors -->
+            <ellipse cx="140" cy="164" rx="62" ry="13" fill="#D6E8FF" opacity=".55" filter="url(#rotorBlur)"/>
+            <ellipse cx="420" cy="164" rx="62" ry="13" fill="#D6E8FF" opacity=".55" filter="url(#rotorBlur)"/>
+            <ellipse cx="140" cy="372" rx="62" ry="13" fill="#D6E8FF" opacity=".55" filter="url(#rotorBlur)"/>
+            <ellipse cx="420" cy="372" rx="62" ry="13" fill="#D6E8FF" opacity=".55" filter="url(#rotorBlur)"/>
+
+            <!-- motor hubs -->
+            <circle cx="140" cy="164" r="15" fill="url(#droneBody)"/>
+            <circle cx="420" cy="164" r="15" fill="url(#droneBody)"/>
+            <circle cx="140" cy="372" r="15" fill="url(#droneBody)"/>
+            <circle cx="420" cy="372" r="15" fill="url(#droneBody)"/>
+
+            <!-- body -->
+            <rect x="208" y="216" width="144" height="92" rx="30" fill="url(#droneBody)"/>
+            <rect x="222" y="230" width="70" height="9" rx="4.5" fill="#FFFFFF" opacity=".65"/>
+            <rect x="222" y="300" width="116" height="6" rx="3" fill="#7FA9DD" opacity=".45"/>
+            <circle cx="280" cy="266" r="26" fill="#0B3A6E"/>
+            <circle cx="280" cy="266" r="20" fill="url(#droneLens)"/>
+            <circle cx="286" cy="260" r="5" fill="#CFE9FF" opacity=".8"/>
+
+            <!-- gimbal -->
+            <rect x="244" y="302" width="72" height="24" rx="10" fill="#A9C9EE"/>
+            <circle cx="280" cy="338" r="28" fill="url(#droneBody)"/>
+            <circle cx="280" cy="338" r="19" fill="#0850A8"/>
+            <circle cx="280" cy="338" r="12" fill="url(#droneLens)"/>
+            <circle cx="285" cy="334" r="4" fill="#D8EDFF" opacity=".8"/>
+
+            <!-- antenna -->
+            <path d="M346 228 382 196" stroke="#BBD9FF" stroke-width="5" stroke-linecap="round"/>
+            <circle cx="384" cy="194" r="5" fill="#6FB4FF"/>
+          </svg>
+
+          <div class="stage-chip stage-chip--a">ALT <b>128 M</b></div>
+          <div class="stage-chip stage-chip--b">FPV · 6K</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════════════════════════════════════════════════════
+       FEATURE 03 — DESIGN
+  ═══════════════════════════════════════════════════════════ -->
+  <section class="feature feature--design" id="s5">
+    <span class="feature-watermark" aria-hidden="true">CRAFT</span>
+    <div class="container feature-grid">
+      <div class="feature-copy">
+        <div class="feature-meta" data-reveal>
+          <span class="eyebrow">04 — Capability</span>
+          <span class="rule" aria-hidden="true"></span>
+        </div>
+        <h2 class="display feature-title" data-reveal>Design</h2>
+        <p class="feature-body" data-reveal>From SaaS dashboards to full brand systems — we design with intent. Research-led UX, pixel-precise UI, and design systems that scale. We make interfaces feel effortless and brands feel inevitable.</p>
+        <a class="link-arrow" href="#contact" data-reveal>
+          Explore capability
+          <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </a>
+      </div>
+
+      <div class="feature-visual" data-reveal>
+        <div class="stage">
+          <svg class="object" viewBox="0 0 560 520" fill="none" role="img" aria-label="Layered design canvas">
+            <defs>
+              <linearGradient id="dsBack" x1="170" y1="150" x2="400" y2="380" gradientUnits="userSpaceOnUse">
+                <stop stop-color="#4FA3FF"/><stop offset="1" stop-color="#0B5BC4"/>
+              </linearGradient>
+              <linearGradient id="dsFront" x1="150" y1="190" x2="410" y2="420" gradientUnits="userSpaceOnUse">
+                <stop stop-color="#FFFFFF"/><stop offset="1" stop-color="#DCEBFF"/>
+              </linearGradient>
+              <radialGradient id="dsGlow" cx=".5" cy=".5" r=".5">
+                <stop stop-color="#63B0FF" stop-opacity=".5"/><stop offset="1" stop-color="#63B0FF" stop-opacity="0"/>
+              </radialGradient>
+              <filter id="dsShadow" x="-30%" y="-30%" width="160%" height="160%">
+                <feDropShadow dx="0" dy="24" stdDeviation="22" flood-color="#063D7E" flood-opacity=".35"/>
+              </filter>
+            </defs>
+
+            <ellipse cx="280" cy="440" rx="210" ry="48" fill="url(#dsGlow)"/>
+
+            <!-- back card -->
+            <g transform="rotate(-9 280 285)" opacity=".7">
+              <rect x="150" y="170" width="280" height="210" rx="26" fill="url(#dsBack)"/>
+            </g>
+
+            <!-- middle card -->
+            <g transform="rotate(6 280 285)" opacity=".9">
+              <rect x="142" y="176" width="292" height="222" rx="24" fill="#BBD9FF"/>
+            </g>
+
+            <!-- front canvas -->
+            <g transform="rotate(-2 280 290)" filter="url(#dsShadow)">
+              <rect x="118" y="186" width="324" height="232" rx="22" fill="url(#dsFront)"/>
+              <rect x="118" y="186" width="324" height="38" rx="22" fill="#F4F9FF"/>
+              <rect x="118" y="208" width="324" height="16" fill="#F4F9FF"/>
+              <circle cx="142" cy="205" r="4" fill="#6FB4FF"/>
+              <circle cx="156" cy="205" r="4" fill="#A9C9EE"/>
+              <circle cx="170" cy="205" r="4" fill="#6FB4FF"/>
+              <rect x="206" y="199" width="128" height="12" rx="6" fill="#DCEBFF"/>
+
+              <!-- sidebar -->
+              <rect x="136" y="242" width="74" height="156" rx="12" fill="#0850A8"/>
+              <rect x="150" y="258" width="34" height="7" rx="3.5" fill="#5AA9FF"/>
+              <rect x="150" y="278" width="46" height="5" rx="2.5" fill="#FFFFFF" opacity=".35"/>
+              <rect x="150" y="292" width="38" height="5" rx="2.5" fill="#FFFFFF" opacity=".22"/>
+              <rect x="150" y="306" width="44" height="5" rx="2.5" fill="#FFFFFF" opacity=".22"/>
+
+              <!-- content -->
+              <rect x="228" y="248" width="118" height="12" rx="6" fill="#0850A8"/>
+              <rect x="228" y="268" width="168" height="6" rx="3" fill="#9EC2EC" opacity=".7"/>
+              <rect x="228" y="280" width="140" height="6" rx="3" fill="#9EC2EC" opacity=".5"/>
+
+              <!-- swatches -->
+              <circle cx="240" cy="322" r="17" fill="#1C85EE"/>
+              <circle cx="280" cy="322" r="17" fill="#0850A8"/>
+              <circle cx="320" cy="322" r="17" fill="#9EC2EC"/>
+              <circle cx="360" cy="322" r="17" fill="#E7F1FF" stroke="#BBD9FF"/>
+
+              <!-- type specimen -->
+              <rect x="228" y="352" width="100" height="34" rx="8" fill="#E7F1FF"/>
+              <text x="240" y="377" font-family="Barlow Condensed, sans-serif" font-size="26" font-weight="800" fill="#0850A8">Aa</text>
+
+              <!-- mini card -->
+              <rect x="340" y="352" width="76" height="34" rx="8" fill="#1C85EE"/>
+              <rect x="352" y="364" width="38" height="5" rx="2.5" fill="#FFFFFF" opacity=".85"/>
+              <rect x="352" y="374" width="26" height="4" rx="2" fill="#FFFFFF" opacity=".5"/>
+            </g>
+
+            <!-- floating chips -->
+            <g transform="rotate(-8 430 240)">
+              <rect x="398" y="212" width="58" height="58" rx="16" fill="#0850A8"/>
+              <circle cx="427" cy="232" r="7" fill="#5AA9FF"/>
+              <rect x="412" y="248" width="30" height="5" rx="2.5" fill="#FFFFFF" opacity=".7"/>
+            </g>
+            <g transform="rotate(10 120 350)">
+              <rect x="86" y="326" width="66" height="38" rx="12" fill="#FFFFFF"/>
+              <circle cx="108" cy="345" r="7" fill="#1C85EE"/>
+              <rect x="122" y="339" width="18" height="4" rx="2" fill="#9EC2EC"/>
+              <rect x="122" y="348" width="12" height="4" rx="2" fill="#DCEBFF"/>
+            </g>
+          </svg>
+
+          <div class="stage-chip stage-chip--a">SYSTEM <b>v2.4</b></div>
+          <div class="stage-chip stage-chip--b">Aa · 8pt grid</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════════════════════════════════════════════════════
+       SELECTED WORK WALL
+  ═══════════════════════════════════════════════════════════ -->
+  <section class="work" id="s6" aria-label="Selected work">
+    <div class="container">
+      <div class="work-head">
+        <div>
+          <span class="eyebrow" data-reveal>05 — Selected work</span>
+          <h2 class="display work-title" data-reveal>Selected<br><em>work</em></h2>
+        </div>
+        <p class="work-note" data-reveal>Products, identities and experiences built to move brands forward.</p>
+      </div>
+    </div>
+
+    <div class="work-wall" aria-hidden="true">
+      <div class="work-row work-row--1">
+        <div class="work-track" data-wall-row>
+          <article class="work-card work-card--ice"><span class="work-card__top"><span class="work-card__no">01</span><span class="work-card__cat">Product</span></span><b>Intelligent<br>Platforms</b><span class="work-card__arrow">↗</span></article>
+          <article class="work-card work-card--ink"><span class="work-card__top"><span class="work-card__no">02</span><span class="work-card__cat">Brand</span></span><b>Identity<br>System</b><span class="work-card__arrow">↗</span></article>
+          <article class="work-card work-card--blue"><span class="work-card__top"><span class="work-card__no">03</span><span class="work-card__cat">UX / UI</span></span><b>Move<br>Smarter</b><span class="work-card__arrow">↗</span></article>
+          <article class="work-card work-card--outline"><span class="work-card__top"><span class="work-card__no">04</span><span class="work-card__cat">E-commerce</span></span><b>Less, but<br>better</b><span class="work-card__arrow">↗</span></article>
+          <article class="work-card work-card--ice"><span class="work-card__top"><span class="work-card__no">05</span><span class="work-card__cat">Motion</span></span><b>Kinetic<br>Type</b><span class="work-card__arrow">↗</span></article>
+          <article class="work-card work-card--ink"><span class="work-card__top"><span class="work-card__no">06</span><span class="work-card__cat">Strategy</span></span><b>Market<br>Entry</b><span class="work-card__arrow">↗</span></article>
+          <article class="work-card work-card--blue"><span class="work-card__top"><span class="work-card__no">07</span><span class="work-card__cat">WebGL</span></span><b>3D<br>Experience</b><span class="work-card__arrow">↗</span></article>
+        </div>
+      </div>
+
+      <div class="work-row work-row--2">
+        <div class="work-track" data-wall-row>
+          <article class="work-card work-card--ink"><span class="work-card__top"><span class="work-card__no">08</span><span class="work-card__cat">SaaS</span></span><b>Dashboard<br>Design</b><span class="work-card__arrow">↗</span></article>
+          <article class="work-card work-card--ice"><span class="work-card__top"><span class="work-card__no">09</span><span class="work-card__cat">Content</span></span><b>Editorial<br>System</b><span class="work-card__arrow">↗</span></article>
+          <article class="work-card work-card--blue"><span class="work-card__top"><span class="work-card__no">10</span><span class="work-card__cat">Naming</span></span><b>Brand<br>Language</b><span class="work-card__arrow">↗</span></article>
+          <article class="work-card work-card--outline"><span class="work-card__top"><span class="work-card__no">11</span><span class="work-card__cat">Campaign</span></span><b>Digital<br>Launch</b><span class="work-card__arrow">↗</span></article>
+          <article class="work-card work-card--ink"><span class="work-card__top"><span class="work-card__no">12</span><span class="work-card__cat">App</span></span><b>Product<br>Design</b><span class="work-card__arrow">↗</span></article>
+          <article class="work-card work-card--ice"><span class="work-card__top"><span class="work-card__no">13</span><span class="work-card__cat">Identity</span></span><b>Visual<br>Direction</b><span class="work-card__arrow">↗</span></article>
+          <article class="work-card work-card--blue"><span class="work-card__top"><span class="work-card__no">14</span><span class="work-card__cat">Build</span></span><b>Headless<br>Commerce</b><span class="work-card__arrow">↗</span></article>
+        </div>
+      </div>
+
+      <div class="work-row work-row--3">
+        <div class="work-track" data-wall-row>
+          <article class="work-card work-card--blue"><span class="work-card__top"><span class="work-card__no">15</span><span class="work-card__cat">Motion</span></span><b>Reel<br>2026</b><span class="work-card__arrow">↗</span></article>
+          <article class="work-card work-card--ice"><span class="work-card__top"><span class="work-card__no">16</span><span class="work-card__cat">Product</span></span><b>Design<br>System</b><span class="work-card__arrow">↗</span></article>
+          <article class="work-card work-card--ink"><span class="work-card__top"><span class="work-card__no">17</span><span class="work-card__cat">Brand</span></span><b>Art<br>Direction</b><span class="work-card__arrow">↗</span></article>
+          <article class="work-card work-card--outline"><span class="work-card__top"><span class="work-card__no">18</span><span class="work-card__cat">Web</span></span><b>Experience<br>Design</b><span class="work-card__arrow">↗</span></article>
+          <article class="work-card work-card--blue"><span class="work-card__top"><span class="work-card__no">19</span><span class="work-card__cat">Film</span></span><b>Campaign<br>Film</b><span class="work-card__arrow">↗</span></article>
+          <article class="work-card work-card--ice"><span class="work-card__top"><span class="work-card__no">20</span><span class="work-card__cat">UX</span></span><b>Research<br>&amp; Flows</b><span class="work-card__arrow">↗</span></article>
+          <article class="work-card work-card--ink"><span class="work-card__top"><span class="work-card__no">21</span><span class="work-card__cat">Code</span></span><b>Creative<br>Dev</b><span class="work-card__arrow">↗</span></article>
+        </div>
+      </div>
+    </div>
+
+    <div class="container work-cta">
+      <a class="btn btn--light" href="#contact">Start a project <span>↗</span></a>
+    </div>
+  </section>
+
+  <!-- ═══════════════════════════════════════════════════════════
+       THINGS I'VE BUILT
+  ═══════════════════════════════════════════════════════════ -->
+  <section class="built" id="built">
+    <div class="container">
+      <div class="built-head">
+        <div>
+          <span class="eyebrow" data-reveal>06 — Projects</span>
+          <h2 class="display built-title" data-reveal>Things I've<br><em>built</em></h2>
+        </div>
+        <p class="built-sub" data-reveal>A mix of side projects, client work and coursework. Each one taught me something.</p>
+      </div>
+
+      <div class="built-grid" data-reveal-group>
+
+        <article class="built-card built-card-featured" data-reveal>
+          <div class="built-preview built-preview-penned">
+            <div class="mock-phone">
+              <div class="mock-bar">
+                <span class="mock-dots"><i></i><i></i><i></i></span>
+                <span class="mock-url">penned-download.tnduvheni1.workers.dev</span>
+              </div>
+              <div class="mock-screen">
+                <div class="mock-nav"><b>✉ Penned</b></div>
+                <div class="mock-msgs">
+                  <div class="mock-msg mock-msg-in"><small>Hey! Is the vintage lamp still available? — just saw the listing</small></div>
+                  <div class="mock-msg mock-msg-out"><small>Still available, R450 — pay through Penned? 💚</small></div>
+                  <div class="mock-msg mock-msg-in"><small>Sent! Payment on the way.</small></div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="built-info">
+            <span class="built-no">01 — Featured</span>
+            <h3 class="built-name">Penned</h3>
+            <p class="built-desc">A messaging and marketplace app where users chat, list items and handle payments in one place. Frontend in React with payment integrations hosted on Cloudflare Workers.</p>
+            <div class="built-tags"><span>JavaScript</span><span>React</span><span>Payments</span><span>Cloudflare Workers</span></div>
+            <a class="link-arrow" href="https://penned-download.tnduvheni1.workers.dev" target="_blank" rel="noopener">
+              Visit Penned
+              <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </a>
+          </div>
+        </article>
+
+        <article class="built-card" data-reveal>
+          <div class="built-preview built-preview-code">
+            <div class="code-block">
+              <div class="code-row code-green">POST /api/auth/login → 200 OK</div>
+              <div class="code-row">GET /api/employees</div>
+              <div class="code-row code-blue">WS /ws/chat/{'{'}roomId{'}'}</div>
+              <div class="code-row">GET /api/logbook/entries</div>
+              <div class="code-row code-muted">Authorization: Bearer eyJhbGci…</div>
+            </div>
+          </div>
+          <div class="built-info">
+            <span class="built-no">02</span>
+            <h3 class="built-name">OrgChat API</h3>
+            <p class="built-desc">Spring Boot backend for employee chat and management. JWT auth, WebSocket rooms, MySQL persistence, logbook endpoints.</p>
+            <div class="built-tags"><span>Java</span><span>Spring Boot</span><span>JWT</span><span>WebSocket</span><span>MySQL</span></div>
+          </div>
+        </article>
+
+        <article class="built-card" data-reveal>
+          <div class="built-preview built-preview-relay">
+            <div class="mock-chat">
+              <div class="chat-header"><b>Relay</b></div>
+              <div class="chat-thread">
+                <div class="chat-row"><strong>Priya S.</strong><span>Hey, payment received 💜</span></div>
+                <div class="chat-row"><strong>Dev Group</strong><span>Sprint review at 3pm?</span></div>
+                <div class="chat-row chat-new"><span>+ New message</span></div>
+              </div>
+            </div>
+          </div>
+          <div class="built-info">
+            <span class="built-no">03</span>
+            <h3 class="built-name">Relay</h3>
+            <p class="built-desc">Mobile chat and payments app. Real-time WebSocket messaging with STOMP, offline message queue, push notifications. React Native + Expo.</p>
+            <div class="built-tags"><span>React Native</span><span>TypeScript</span><span>Spring Boot</span><span>STOMP</span></div>
+          </div>
+        </article>
+
+        <article class="built-card" data-reveal>
+          <div class="built-preview built-preview-hotel">
+            <div class="mock-form">
+              <div class="form-title">Hotel Booking System</div>
+              <div class="form-row"><label>Guest name</label><span>Thabo Nkosi</span></div>
+              <div class="form-row"><label>Room</label><span>204 · Deluxe</span></div>
+              <div class="form-row"><label>Check-in</label><span>15 Jan 2026</span></div>
+              <div class="form-btn">Book Room</div>
+            </div>
+          </div>
+          <div class="built-info">
+            <span class="built-no">04</span>
+            <h3 class="built-name">Hotel Booking</h3>
+            <p class="built-desc">Team project replacing paper records for a hotel. Receptionists book guests, owners track occupancy. Spring Boot + MySQL backend with full CRUD and role-based views.</p>
+            <div class="built-tags"><span>Java</span><span>Spring Boot</span><span>MySQL</span></div>
+          </div>
+        </article>
+
+        <article class="built-card" data-reveal>
+          <div class="built-preview built-preview-plain"><span>Aurea Studio</span></div>
+          <div class="built-info">
+            <span class="built-no">05</span>
+            <h3 class="built-name">Aurea Studio</h3>
+            <p class="built-desc">Ultra-luxury residential architecture website with scroll-led residence studies, services and a multi-step enquiry flow that drafts an email brief.</p>
+            <div class="built-tags"><span>HTML</span><span>CSS</span><span>JavaScript</span></div>
+          </div>
+        </article>
+
+        <article class="built-card" data-reveal>
+          <div class="built-preview built-preview-plain"><span>ARQ Arquitectura</span></div>
+          <div class="built-info">
+            <span class="built-no">06</span>
+            <h3 class="built-name">ARQ Arquitectura</h3>
+            <p class="built-desc">Architecture studio site with an animated hero, filterable project gallery, lightbox and chat assistant. GSAP and ScrollTrigger handle scroll-driven storytelling.</p>
+            <div class="built-tags"><span>HTML</span><span>CSS</span><span>JavaScript</span><span>GSAP</span></div>
+          </div>
+        </article>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════════════════════════════════════════════════════
+       TECHNOLOGY STACK
+  ═══════════════════════════════════════════════════════════ -->
+  <section class="stack" id="stack">
+    <div class="container">
+      <div class="stack-head">
+        <div>
+          <span class="eyebrow" data-reveal>07 — Toolkit</span>
+          <h2 class="display stack-title" data-reveal>Tools of<br><em>the trade</em></h2>
+        </div>
+        <p class="built-sub" data-reveal>Languages, frameworks and tools I work with.</p>
+      </div>
+
+      <div class="stack-groups" data-reveal-group>
+        <div class="stack-group" data-reveal>
+          <span class="stack-index">01</span>
+          <h3 class="stack-group-title">Languages</h3>
+          <div class="stack-pills"><span>Java</span><span>Python</span><span>JavaScript</span><span>TypeScript</span><span>SQL</span><span>HTML5</span><span>CSS</span></div>
+        </div>
+
+        <div class="stack-group" data-reveal>
+          <span class="stack-index">02</span>
+          <h3 class="stack-group-title">Backend</h3>
+          <div class="stack-pills"><span>Spring Boot</span><span>Spring Security</span><span>REST APIs</span><span>WebSocket / STOMP</span><span>JWT</span><span>JPA / Hibernate</span><span>Maven</span></div>
+        </div>
+
+        <div class="stack-group" data-reveal>
+          <span class="stack-index">03</span>
+          <h3 class="stack-group-title">Frontend &amp; Mobile</h3>
+          <div class="stack-pills"><span>React</span><span>React Native</span><span>Expo</span><span>GSAP</span></div>
+        </div>
+
+        <div class="stack-group" data-reveal>
+          <span class="stack-index">04</span>
+          <h3 class="stack-group-title">Data &amp; Databases</h3>
+          <div class="stack-pills"><span>MySQL</span><span>Apache Beam</span><span>pandas</span><span>ETL pipelines</span></div>
+        </div>
+
+        <div class="stack-group" data-reveal>
+          <span class="stack-index">05</span>
+          <h3 class="stack-group-title">Tools &amp; Practices</h3>
+          <div class="stack-pills"><span>Git</span><span>GitHub</span><span>GitLab</span><span>JUnit 5</span><span>OOP</span><span>Cloudflare Workers</span></div>
+        </div>
+
+        <div class="stack-group" data-reveal>
+          <span class="stack-index">06</span>
+          <h3 class="stack-group-title">IT Support</h3>
+          <div class="stack-pills"><span>Hardware troubleshooting</span><span>Software support</span><span>Network basics</span></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="tech-marquee" aria-hidden="true">
+      <div class="tech-marquee-track">
+        <span>Java · Python · JavaScript · TypeScript · React · Spring Boot · MySQL · Maven · Expo · Cloudflare · Apache Beam · pandas · Git · GSAP · REST APIs · WebSocket · JWT · JPA ·&nbsp;</span>
+        <span>Java · Python · JavaScript · TypeScript · React · Spring Boot · MySQL · Maven · Expo · Cloudflare · Apache Beam · pandas · Git · GSAP · REST APIs · WebSocket · JWT · JPA ·&nbsp;</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════════════════════════════════════════════════════
+       PARTNERS
+  ═══════════════════════════════════════════════════════════ -->
+  <section class="partners" id="s7" aria-label="Clients and partners">
+    <div class="container">
+      <div class="partners-head">
+        <div>
+          <span class="eyebrow" data-reveal>08 — Partners</span>
+          <h2 class="display partners-title" data-reveal>Partners &amp;<br><em>clients</em></h2>
+        </div>
+        <p class="partners-note" data-reveal>A selection of the people and brands we've built with.</p>
+      </div>
+
+      <div class="logo-grid" data-reveal>
+        <div class="logo-cell"><b>ACME</b></div>
+        <div class="logo-cell"><b>NOVA&nbsp;°</b></div>
+        <div class="logo-cell"><b>DRIFT</b></div>
+        <div class="logo-cell"><b>ARC</b></div>
+        <div class="logo-cell"><b>LOOP</b></div>
+        <div class="logo-cell"><b>PEAK</b></div>
+        <div class="logo-cell"><b>FLUX</b></div>
+        <div class="logo-cell"><b>CREST</b></div>
+        <div class="logo-cell"><b>HAVEN</b></div>
+        <div class="logo-cell"><b>ZENO</b></div>
+        <div class="logo-cell"><b>BOLT&nbsp;®</b></div>
+        <div class="logo-cell"><b>VAULT</b></div>
+        <div class="logo-cell"><b>ECHO</b></div>
+        <div class="logo-cell"><b>MESA</b></div>
+        <div class="logo-cell"><b>OPAL</b></div>
+        <div class="logo-cell"><b>SPAR</b></div>
+        <div class="logo-cell"><b>KOVA</b></div>
+        <div class="logo-cell"><b>RIFT</b></div>
+        <div class="logo-cell"><b>CADE</b></div>
+        <div class="logo-cell"><b>ORYX</b></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════════════════════════════════════════════════════
+       CONTACT
+  ═══════════════════════════════════════════════════════════ -->
+  <section class="contact" id="contact">
+    <div class="container">
+      <span class="eyebrow" data-reveal>09 — Contact</span>
+
+      <a class="contact-giant" href="mailto:hello@suvwey.com" data-reveal>
+        <span class="contact-line">Have a</span>
+        <span class="contact-line contact-em">good idea?</span>
+        <span class="contact-circle" aria-hidden="true">↗</span>
+      </a>
+
+      <div class="contact-row" data-reveal>
+        <a class="contact-email" href="mailto:hello@suvwey.com">hello@suvwey.com</a>
+        <div class="contact-meta">
+          <span>Cape Town · Worldwide</span>
+          <span>Open for projects 2026</span>
+        </div>
+      </div>
+    </div>
+
+    <footer class="footer container">
+      <span>© <span data-year>2026</span> Suvwey Studio. All rights reserved.</span>
+      <span>Independent digital studio</span>
+      <a href="#hero">Back to top ↑</a>
+    </footer>
+  </section>
+
+  <script src="script.js" defer></script>
+</body>
+</html>
