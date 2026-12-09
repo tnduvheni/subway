@@ -100,16 +100,13 @@
     const io = new IntersectionObserver((entries) => {
       entries.forEach(entry => {
         if (!entry.isIntersecting) return;
-        // stagger: delay based on how far down the page the section is
-        // so sections that are already partially visible on load
-        // don't all fire at once with zero delay
         entry.target.classList.add('is-open');
         io.unobserve(entry.target);
       });
     }, {
-      // fire when 8% of the section enters the viewport from below
-      threshold: 0.08,
-      rootMargin: '0px 0px -4% 0px'
+      // fire the moment any part of the section enters the viewport
+      threshold: 0,
+      rootMargin: '0px 0px 0px 0px'
     });
 
     curtains.forEach(el => io.observe(el));
