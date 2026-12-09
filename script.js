@@ -3,210 +3,479 @@
 
   const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-  /* ── Per-character roll links ─────────────────────────────── */
-  document.querySelectorAll('[data-roll]').forEach((el) => {
-    const text = el.textContent.trim();
-    el.textContent = '';
-    [...text].forEach((ch, i) => {
-      const span = document.createElement('span');
-      span.className = 'char';
-      span.style.setProperty('--i', i);
-      const glyph = ch === ' ' ? '\u00a0' : ch;
-      span.dataset.char = glyph;
-      span.textContent = glyph;
-      el.appendChild(span);
+  /* ── Mobile menu ──────────────────────────────────────────── */
+  const toggle = document.querySelector('.menu-toggle');
+  const mobileMenu = document.querySelector('.mobile-menu');
+
+  if (toggle && mobileMenu) {
+    toggle.addEventListener('click', () => {
+      const open = toggle.getAttribute('aria-expanded') === 'true';
+      toggle.setAttribute('aria-expanded', String(!open));
+      mobileMenu.classList.toggle('is-open', !open);
+      document.body.classList.toggle('menu-open', !open);
+      toggle.setAttribute('aria-label', !open ? 'Close menu' : 'Open menu');
     });
-  });
 
-  /* ── Nav state ────────────────────────────────────────────── */
-  const nav = document.getElementById('siteNav');
-  const navLinks = [...document.querySelectorAll('.nav-link')];
-  const sections = navLinks
-    .map((a) => ({ link: a, el: document.getElementById(a.dataset.section) }))
-    .filter((item) => item.el);
+    mobileMenu.querySelectorAll('a').forEach(link => {
+      link.addEventListener('click', () => {
+        toggle.setAttribute('aria-expanded', 'false');
+        mobileMenu.classList.remove('is-open');
+        document.body.classList.remove('menu-open');
+        toggle.setAttribute('aria-label', 'Open menu');
+      });
+    });
 
-  function updateActiveLink() {
+    document.addEventListener('keydown', e => {
+      if (e.key === 'Escape' && mobileMenu.classList.contains('is-open')) {
+        toggle.setAttribute('aria-expanded', 'false');
+        mobileMenu.classList.remove('is-open');
+        document.body.classList.remove('menu-open');
+        toggle.setAttribute('aria-label', 'Open menu');
+        toggle.focus({ preventScroll: true });
+      }
+    });
+
+    window.addEventListener('resize', () => {
+      if (window.innerWidth > 680) {
+        toggle.setAttribute('aria-expanded', 'false');
+        mobileMenu.classList.remove('is-open');
+        document.body.classList.remove('menu-open');
+        toggle.setAttribute('aria-label', 'Open menu');
+      }
+    });
+  }
+
+  /* ── Active nav link on scroll ───────────────────────────── */
+  const navLinks = [...document.querySelectorAll('.desktop-nav a[href^="#"]')];
+  const sectionIds = navLinks.map(a => a.getAttribute('href').slice(1));
+
+  function updateActiveNav() {
     const probe = window.innerHeight * 0.42;
-    let current = sections[0];
-    sections.forEach((item) => {
-      if (item.el.getBoundingClientRect().top <= probe) current = item;
+    let current = sectionIds[0];
+    sectionIds.forEach(id => {
+      const el = document.getElementById(id);
+      if (el && el.getBoundingClientRect().top <= probe) current = id;
     });
-    navLinks.forEach((link) => {
-      const isCurrent = Boolean(current) && link === current.link;
-      link.classList.toggle('is-active', isCurrent);
-      if (isCurrent) link.setAttribute('aria-current', 'true');
-      else link.removeAttribute('aria-current');
+    navLinks.forEach(link => {
+      const active = link.getAttribute('href') === '#' + current;
+      link.style.opacity = active ? '1' : '';
+      link.style.fontWeight = active ? '700' : '';
     });
   }
 
-  function updateNavState() {
-    if (!nav) return;
-    nav.classList.toggle('is-scrolled', window.scrollY > 20);
+  /* ── Sticky header shadow ─────────────────────────────────── */
+  const header = document.querySelector('.site-header');
+  function updateHeader() {
+    if (!header) return;
+    header.style.boxShadow = window.scrollY > 10
+      ? '0 1px 0 rgba(20,20,18,.12), 0 4px 24px rgba(20,20,18,.06)'
+      : '';
   }
 
-  /* ── Hero parallax ────────────────────────────────────────── */
-  const heroMedia = document.querySelector('.hero-media');
-  const hero = document.getElementById('hero');
-  const stillHero = window.matchMedia('(max-aspect-ratio: 113/100)');
-
-  function updateHero() {
-    if (!heroMedia) return;
-    // Portrait holds the 16:9 still in a static band so the baked-in
-    // wordmark is never cropped. Parallax only applies to wider frames.
-    if (!hero || reduceMotion || stillHero.matches) {
-      heroMedia.style.transform = '';
-      return;
-    }
-    const y = window.scrollY;
-    if (y > hero.offsetHeight + 200) return;
-    const shift = y * 0.18;
-    const scale = 1 + (y / Math.max(hero.offsetHeight, 1)) * 0.045;
-    heroMedia.style.transform = `translate3d(0, ${shift.toFixed(2)}px, 0) scale(${scale.toFixed(4)})`;
-  }
-
-  /* ── Single scroll loop ───────────────────────────────────── */
+  /* ── Scroll loop ──────────────────────────────────────────── */
   let ticking = false;
-
   function onScroll() {
     if (ticking) return;
     ticking = true;
     requestAnimationFrame(() => {
-      updateNavState();
-      updateActiveLink();
-      updateHero();
+      updateHeader();
+      updateActiveNav();
       ticking = false;
     });
   }
-
   window.addEventListener('scroll', onScroll, { passive: true });
   window.addEventListener('resize', onScroll);
+  updateHeader();
+  updateActiveNav();
 
-  updateNavState();
-  updateActiveLink();
-  updateHero();
+  /* ── Curtain reveal ───────────────────────────────────────── */
+  // Each section with class .curtain slides up from its own floor
+  // when it enters the viewport.
+  const curtains = [...document.querySelectorAll('.curtain')];
 
-  /* ── Scroll reveals ───────────────────────────────────────── */
-  document.querySelectorAll('[data-reveal-group]').forEach((group) => {
-    [...group.querySelectorAll('[data-reveal]')].forEach((el, i) => {
-      el.style.setProperty('--d', `${i * 80}ms`);
-    });
-  });
-
-  const revealEls = [...document.querySelectorAll('[data-reveal]')];
-
-  if ('IntersectionObserver' in window && !reduceMotion) {
+  if (reduceMotion) {
+    // skip animation entirely — open all immediately
+    curtains.forEach(el => el.classList.add('is-open'));
+  } else if ('IntersectionObserver' in window) {
     const io = new IntersectionObserver((entries) => {
-      entries.forEach((entry) => {
+      entries.forEach(entry => {
         if (!entry.isIntersecting) return;
-        entry.target.classList.add('is-in');
+        // stagger: delay based on how far down the page the section is
+        // so sections that are already partially visible on load
+        // don't all fire at once with zero delay
+        entry.target.classList.add('is-open');
         io.unobserve(entry.target);
       });
-    }, { threshold: 0.12, rootMargin: '0px 0px -6% 0px' });
+    }, {
+      // fire when 8% of the section enters the viewport from below
+      threshold: 0.08,
+      rootMargin: '0px 0px -4% 0px'
+    });
 
-    revealEls.forEach((el) => io.observe(el));
+    curtains.forEach(el => io.observe(el));
   } else {
-    revealEls.forEach((el) => el.classList.add('is-in'));
+    curtains.forEach(el => el.classList.add('is-open'));
   }
 
-  /* ── Mobile menu ──────────────────────────────────────────── */
-  const burger = document.getElementById('navBurger');
-  const menu = document.getElementById('mobileMenu');
-  const menuFocusables = menu ? [...menu.querySelectorAll('a[href]')] : [];
+  /* ── Contact form ─────────────────────────────────────────── */
+  const form = document.querySelector('.contact-form');
 
-  function setMenu(open, { restoreFocus = false } = {}) {
-    if (!burger || !menu) return;
-    if (open === document.body.classList.contains('menu-open')) return;
-    document.body.classList.toggle('menu-open', open);
-    burger.classList.toggle('is-open', open);
-    burger.setAttribute('aria-expanded', String(open));
-    burger.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
-    menu.classList.toggle('is-open', open);
-    menu.setAttribute('aria-hidden', String(!open));
+  if (form) {
+    const steps          = [...form.querySelectorAll('.form-step')];
+    const stepLabels     = [...form.querySelectorAll('[data-step-label]')];
+    const stepCurrent    = form.querySelector('[data-step-current]');
+    const progressFill   = form.querySelector('[data-progress-fill]');
+    const progressTrack  = form.querySelector('.form-progress-track');
+    const brief          = form.querySelector('#projectBrief');
+    const briefCount     = form.querySelector('[data-count]');
+    const submitBtn      = form.querySelector('.form-submit');
+    const card           = form.closest('.contact-card');
+    const success        = document.querySelector('[data-success]');
+    const successTitle   = success ? success.querySelector('[data-success-title]') : null;
 
-    if (open) {
-      menuFocusables[0]?.focus({ preventScroll: true });
-    } else if (restoreFocus) {
-      burger.focus({ preventScroll: true });
-    }
-  }
+    let currentStep = 0;
+    let lastMailto = '';
+    let lastBrief = '';
+    let submitLabel = submitBtn ? submitBtn.innerHTML : '';
 
-  burger?.addEventListener('click', () => {
-    setMenu(!document.body.classList.contains('menu-open'));
-  });
+    const pad = n => String(n).padStart(2, '0');
 
-  menu?.querySelectorAll('a').forEach((link) => {
-    link.addEventListener('click', () => setMenu(false));
-  });
+    form.querySelectorAll('.form-question').forEach(el => el.setAttribute('tabindex', '-1'));
 
-  document.addEventListener('keydown', (event) => {
-    if (!menu?.classList.contains('is-open')) return;
-
-    if (event.key === 'Escape') {
-      event.preventDefault();
-      setMenu(false, { restoreFocus: true });
-      return;
+    function updateCount() {
+      if (!brief || !briefCount) return;
+      briefCount.textContent = `${brief.value.length} / 500`;
     }
 
-    if (event.key !== 'Tab' || menuFocusables.length === 0) return;
-    const first = menuFocusables[0];
-    const last = menuFocusables[menuFocusables.length - 1];
-
-    if (!event.shiftKey && document.activeElement === last) {
-      event.preventDefault();
-      burger.focus({ preventScroll: true });
-    } else if (event.shiftKey && document.activeElement === burger) {
-      event.preventDefault();
-      last.focus({ preventScroll: true });
-    } else if (event.shiftKey && document.activeElement === first) {
-      event.preventDefault();
-      burger.focus({ preventScroll: true });
+    function showError(key, message) {
+      const el = form.querySelector(`[data-error="${key}"]`);
+      if (!el) return;
+      el.textContent = message;
+      el.classList.toggle('is-visible', Boolean(message));
     }
-  });
 
-  window.addEventListener('resize', () => {
-    if (window.innerWidth > 1000) setMenu(false);
-  });
+    function clearError(key) {
+      const el = form.querySelector(`[data-error="${key}"]`);
+      if (!el) return;
+      el.textContent = '';
+      el.classList.remove('is-visible');
+    }
 
-  /* ── Work wall — duplicate each track for a seamless loop ─── */
-  document.querySelectorAll('[data-wall-row]').forEach((track) => {
-    track.insertAdjacentHTML('beforeend', track.innerHTML);
-  });
+    function clearAllErrors() {
+      form.querySelectorAll('[data-error]').forEach(el => {
+        el.textContent = '';
+        el.classList.remove('is-visible');
+      });
+      form.querySelectorAll('[aria-invalid="true"]').forEach(el => el.removeAttribute('aria-invalid'));
+    }
 
-  /* ── Showreel play feedback ───────────────────────────────── */
-  const playBtn = document.querySelector('.reel-play');
-  playBtn?.addEventListener('click', () => {
-    const playing = playBtn.classList.toggle('is-playing');
-    playBtn.setAttribute('aria-label', playing ? 'Pause showreel' : 'Play showreel');
-    playBtn.setAttribute('aria-pressed', String(playing));
-  });
+    function focusStep() {
+      const legend = steps[currentStep].querySelector('.form-question');
+      if (legend) legend.focus({ preventScroll: true });
+    }
 
-  /* ── Pointer-reactive 3D objects ──────────────────────────── */
-  const canTilt = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
+    function setStep(next) {
+      currentStep = Math.max(0, Math.min(next, steps.length - 1));
 
-  if (canTilt && !reduceMotion) {
-    document.querySelectorAll('.stage').forEach((stage) => {
-      if (!stage.querySelector('.object')) return;
-
-      const reset = () => {
-        stage.style.setProperty('--tilt-x', '0deg');
-        stage.style.setProperty('--tilt-y', '0deg');
-      };
-
-      stage.addEventListener('pointermove', (event) => {
-        const rect = stage.getBoundingClientRect();
-        const px = (event.clientX - rect.left) / rect.width - 0.5;
-        const py = (event.clientY - rect.top) / rect.height - 0.5;
-        stage.style.setProperty('--tilt-x', `${(-py * 5).toFixed(2)}deg`);
-        stage.style.setProperty('--tilt-y', `${(px * 7).toFixed(2)}deg`);
+      steps.forEach((step, i) => {
+        const active = i === currentStep;
+        step.classList.toggle('is-active', active);
+        step.hidden = !active;
       });
 
-      stage.addEventListener('pointerleave', reset);
-      reset();
+      stepLabels.forEach((label, i) => {
+        label.classList.toggle('is-active', i === currentStep);
+        label.classList.toggle('is-done', i < currentStep);
+      });
+
+      if (stepCurrent) stepCurrent.textContent = pad(currentStep + 1);
+      if (progressFill) progressFill.style.width = `${((currentStep + 1) / steps.length) * 100}%`;
+      if (progressTrack) {
+        progressTrack.setAttribute('aria-valuenow', String(currentStep + 1));
+        progressTrack.setAttribute('aria-valuetext', `Step ${currentStep + 1} of ${steps.length}`);
+      }
+    }
+
+    function validateStep(index) {
+      clearAllErrors();
+
+      if (index === 0) {
+        const type = form.querySelector('input[name="projectType"]:checked');
+        if (!type) {
+          showError('projectType', 'Choose the closest fit — you can change it later.');
+          const first = form.querySelector('input[name="projectType"]');
+          if (first) first.focus();
+          return false;
+        }
+        return true;
+      }
+
+      if (index === 1) {
+        const value = brief ? brief.value.trim() : '';
+        if (!value) {
+          if (brief) {
+            brief.setAttribute('aria-invalid', 'true');
+            brief.focus();
+          }
+          showError('brief', 'Give us a sentence or two so we can reply properly.');
+          return false;
+        }
+        if (value.length < 10) {
+          if (brief) {
+            brief.setAttribute('aria-invalid', 'true');
+            brief.focus();
+          }
+          showError('brief', 'A few more words will help us make the first reply count.');
+          return false;
+        }
+        return true;
+      }
+
+      if (index === 2) {
+        const name = form.querySelector('#contactName');
+        const email = form.querySelector('#contactEmail');
+        const nameValue = name ? name.value.trim() : '';
+        const emailValue = email ? email.value.trim() : '';
+        const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
+        let valid = true;
+
+        if (!nameValue) {
+          if (name) {
+            name.setAttribute('aria-invalid', 'true');
+            name.focus();
+          }
+          showError('name', 'We need a name to say hello.');
+          valid = false;
+        } else if (nameValue.length < 2) {
+          if (name) {
+            name.setAttribute('aria-invalid', 'true');
+            name.focus();
+          }
+          showError('name', 'That looks a little short — what should we call you?');
+          valid = false;
+        }
+
+        if (!emailValue) {
+          if (email) {
+            email.setAttribute('aria-invalid', 'true');
+            if (valid) email.focus();
+          }
+          showError('email', 'Add an email so we can reply.');
+          valid = false;
+        } else if (!emailPattern.test(emailValue)) {
+          if (email) {
+            email.setAttribute('aria-invalid', 'true');
+            if (valid) email.focus();
+          }
+          showError('email', 'That email doesn\'t look quite right.');
+          valid = false;
+        }
+
+        return valid;
+      }
+
+      return true;
+    }
+
+    function collect() {
+      const data = new FormData(form);
+      const value = key => String(data.get(key) || '').trim();
+      return {
+        projectType: value('projectType'),
+        brief: value('brief'),
+        budget: value('budget'),
+        timeline: value('timeline'),
+        name: value('name'),
+        email: value('email'),
+        company: value('company'),
+        source: value('source'),
+        _gotcha: value('_gotcha')
+      };
+    }
+
+    function buildBrief(data) {
+      return [
+        'Hi Suvwey team,',
+        '',
+        `Name: ${data.name}`,
+        `Email: ${data.email}`,
+        `Company: ${data.company || '—'}`,
+        '',
+        `Project type: ${data.projectType || '—'}`,
+        `Budget: ${data.budget || 'Not specified'}`,
+        `Timeline: ${data.timeline || 'Not specified'}`,
+        `Heard about you via: ${data.source || '—'}`,
+        '',
+        'About the project:',
+        data.brief,
+        '',
+        'Sent from suvwey.com'
+      ].join('\n');
+    }
+
+    function buildMailto(data) {
+      const subject = `New project enquiry — ${data.projectType || 'Suvwey'}${data.company ? ` (${data.company})` : ''}`;
+      return `mailto:suvweyconsult@gmail.com?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(buildBrief(data))}`;
+    }
+
+    function showSuccess(data, delivered) {
+      if (!success) return;
+
+      const firstName = (data.name || '').trim().split(/\s+/)[0] || 'there';
+      const kicker = success.querySelector('[data-success-kicker]');
+      const copy = success.querySelector('[data-success-copy]');
+      const summaryType = success.querySelector('[data-summary-type]');
+      const summaryEmail = success.querySelector('[data-summary-email]');
+      const mailLink = success.querySelector('[data-mailto]');
+
+      if (successTitle) successTitle.textContent = delivered ? `Thanks, ${firstName}.` : `Nearly there, ${firstName}.`;
+      if (kicker) kicker.textContent = delivered ? 'ENQUIRY SENT' : 'ENQUIRY READY';
+      if (copy) {
+        copy.textContent = delivered
+          ? 'Message received. We\'ll read it properly and reply within one business day.'
+          : 'Your email app should be open with your brief filled in. Hit send and we\'ll take it from there.';
+      }
+      if (summaryType) summaryType.textContent = data.projectType || '—';
+      if (summaryEmail) summaryEmail.textContent = data.email || '—';
+      if (mailLink) {
+        mailLink.hidden = delivered;
+        if (lastMailto) mailLink.href = lastMailto;
+      }
+
+      form.hidden = true;
+      success.hidden = false;
+      success.classList.add('is-visible');
+
+      requestAnimationFrame(() => {
+        if (successTitle) successTitle.focus({ preventScroll: true });
+        success.scrollIntoView({ behavior: reduceMotion ? 'auto' : 'smooth', block: 'nearest' });
+      });
+    }
+
+    form.addEventListener('input', event => {
+      const target = event.target;
+      if (target === brief) updateCount();
+      if (target.name) clearError(target.name);
+      if (target.getAttribute('aria-invalid') === 'true') target.removeAttribute('aria-invalid');
     });
+
+    form.addEventListener('change', event => {
+      if (event.target.name === 'projectType') clearError('projectType');
+    });
+
+    form.querySelectorAll('[data-next]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        if (!validateStep(currentStep)) return;
+        setStep(currentStep + 1);
+        focusStep();
+      });
+    });
+
+    form.querySelectorAll('[data-back]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        setStep(currentStep - 1);
+        focusStep();
+      });
+    });
+
+    form.addEventListener('submit', async event => {
+      event.preventDefault();
+
+      // Enter in an earlier step should feel like "next", not a dead end.
+      if (currentStep < steps.length - 1) {
+        if (validateStep(currentStep)) {
+          setStep(currentStep + 1);
+          focusStep();
+        }
+        return;
+      }
+
+      if (!validateStep(2)) return;
+
+      const data = collect();
+      if (data._gotcha) return;
+
+      const endpoint = (form.dataset.endpoint || '').trim();
+      lastMailto = buildMailto(data);
+      lastBrief = buildBrief(data);
+
+      if (submitBtn) {
+        submitBtn.disabled = true;
+        submitBtn.innerHTML = 'PREPARING <span aria-hidden="true">…</span>';
+      }
+
+      try {
+        if (endpoint) {
+          const response = await fetch(endpoint, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+            body: JSON.stringify(data)
+          });
+          if (!response.ok) throw new Error(`Form endpoint returned ${response.status}`);
+          showSuccess(data, true);
+        } else {
+          showSuccess(data, false);
+          window.setTimeout(() => { window.location.href = lastMailto; }, 60);
+        }
+      } catch (error) {
+        // Keep the enquiry moving: fall back to a pre-filled email.
+        showSuccess(data, false);
+        window.setTimeout(() => { window.location.href = lastMailto; }, 60);
+      } finally {
+        if (submitBtn) {
+          submitBtn.disabled = false;
+          submitBtn.innerHTML = submitLabel;
+        }
+      }
+    });
+
+    const copyBtn = success ? success.querySelector('[data-copy]') : null;
+    if (copyBtn) {
+      copyBtn.addEventListener('click', async () => {
+        if (!lastBrief) return;
+        const original = copyBtn.textContent;
+        try {
+          await navigator.clipboard.writeText(lastBrief);
+          copyBtn.textContent = 'COPIED ✓';
+        } catch (error) {
+          const helper = document.createElement('textarea');
+          helper.value = lastBrief;
+          helper.style.position = 'fixed';
+          helper.style.opacity = '0';
+          document.body.appendChild(helper);
+          helper.select();
+          document.execCommand('copy');
+          document.body.removeChild(helper);
+          copyBtn.textContent = 'COPIED ✓';
+        }
+        window.setTimeout(() => { copyBtn.textContent = original; }, 2000);
+      });
+    }
+
+    const resetBtn = success ? success.querySelector('[data-reset]') : null;
+    if (resetBtn) {
+      resetBtn.addEventListener('click', () => {
+        form.reset();
+        clearAllErrors();
+        updateCount();
+        lastMailto = '';
+        lastBrief = '';
+        success.hidden = true;
+        success.classList.remove('is-visible');
+        form.hidden = false;
+        setStep(0);
+        focusStep();
+        if (card) card.scrollIntoView({ behavior: reduceMotion ? 'auto' : 'smooth', block: 'nearest' });
+      });
+    }
+
+    updateCount();
+    setStep(0);
   }
 
   /* ── Footer year ──────────────────────────────────────────── */
-  document.querySelectorAll('[data-year]').forEach((el) => {
+  document.querySelectorAll('[data-year]').forEach(el => {
     el.textContent = String(new Date().getFullYear());
   });
+
 })();
